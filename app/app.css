@@ -1,0 +1,221 @@
+/* app.css — the look of ChinaStat Atlas: deep red ink on warm paper, the
+   colours of a statistics yearbook, with a clean system type stack so the
+   site needs no web font and loads nothing from the network. */
+
+:root {
+  --red: #b5342a;
+  --red-dark: #8f241d;
+  --ink: #23201c;
+  --muted: #6b6259;
+  --paper: #fbf8f3;
+  --card: #ffffff;
+  --line: #e4ddd2;
+  --blue: #1f6f8b;
+  --green: #3f7d4e;
+  --gold: #e08a1e;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+a { color: var(--red); }
+
+/* ---- Masthead ---------------------------------------------------------- */
+.masthead {
+  background: var(--red);
+  color: #fff;
+  padding: 0 0 0;
+}
+.masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 20px 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { font-size: 28px; font-weight: 800; letter-spacing: .02em; }
+.brand span { color: #ffd9a8; }
+.tagline { font-size: 14px; opacity: .92; }
+.masthead .meta { margin-left: auto; font-size: 13px; opacity: .9; }
+
+#menu-toggle {
+  display: none;
+  margin-left: auto;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+nav#main-nav {
+  background: var(--red-dark);
+}
+nav#main-nav .nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+}
+nav#main-nav a {
+  color: #ffe9d6;
+  text-decoration: none;
+  padding: 11px 14px;
+  font-size: 15px;
+  border-bottom: 3px solid transparent;
+}
+nav#main-nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+nav#main-nav a.active { color: #fff; border-bottom-color: #ffd9a8; font-weight: 700; }
+
+/* ---- Page -------------------------------------------------------------- */
+main#page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.section-head h2 { font-size: 30px; margin: 4px 0 6px; color: var(--red-dark); }
+.section-head p { font-size: 17px; color: var(--muted); max-width: 72ch; margin: 0 0 18px; }
+
+h3 { font-size: 20px; margin: 26px 0 10px; color: var(--ink); }
+
+/* ---- Toolbars, pickers, segmented buttons ------------------------------ */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.toolbar-note { font-size: 13px; color: var(--muted); }
+.picker { font-size: 14px; font-weight: 600; }
+.picker select, .picker input[type="search"] {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.picker input[type="search"] { min-width: 220px; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 14px;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--red); color: #fff; font-weight: 700; }
+.seg button:hover:not(.on) { background: #f3ece1; }
+
+/* ---- KPI cards ---------------------------------------------------------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.kpi:nth-child(3n+2) { border-top-color: var(--blue); }
+.kpi:nth-child(3n) { border-top-color: var(--gold); }
+.kpi-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.kpi-value { font-size: 26px; font-weight: 800; margin: 4px 0 2px; }
+.kpi-sub { font-size: 14px; color: var(--ink); }
+.kpi-note { font-size: 13px; color: var(--muted); }
+
+/* ---- Charts ------------------------------------------------------------- */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 20px;
+}
+.chart-card.wide { margin-bottom: 20px; }
+.chart-card figcaption { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-svg .grid { stroke: #ece5d9; stroke-width: 1; }
+.chart-svg .axis { stroke: #b9ae9d; stroke-width: 1; }
+.chart-svg .tick { font-size: 12px; fill: var(--muted); }
+.chart-svg .barval { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.chart-svg .legend text { font-size: 13px; fill: var(--ink); }
+.chart-svg .donut-centre { font-size: 22px; font-weight: 800; fill: var(--ink); }
+.chart-svg .donut-sub { font-size: 12px; fill: var(--muted); }
+.donut-legend { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+.donut-legend li { margin: 4px 0; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+
+.chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.split h3:first-child { margin-top: 0; }
+
+/* ---- Tables ------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.data-table th, .data-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.data-table thead th { background: #f3ece1; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+.data-table th[data-sort]:hover { background: #eadfc9; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:hover { background: #fdf6ec; }
+
+.hint { font-size: 13px; color: var(--muted); }
+.source { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 26px; }
+
+/* ---- Footer ------------------------------------------------------------- */
+.site-footer {
+  border-top: 3px solid var(--red);
+  background: #f3ece1;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-footer .foot-inner { max-width: 1080px; margin: 0 auto; }
+.site-footer strong { color: var(--ink); }
+
+/* ---- Phone layout ------------------------------------------------------- */
+@media (max-width: 760px) {
+  .brand { font-size: 23px; }
+  .masthead .meta { display: none; }
+  #menu-toggle { display: block; }
+  nav#main-nav .nav-inner { display: none; flex-direction: column; padding: 0; }
+  nav#main-nav.open .nav-inner { display: flex; }
+  nav#main-nav a { padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .chart-pair, .split { grid-template-columns: 1fr; }
+  .section-head h2 { font-size: 24px; }
+  .kpi-value { font-size: 21px; }
+  main#page { padding: 18px 14px 32px; }
+  .picker input[type="search"] { min-width: 0; width: 100%; }
+}
+@media (max-width: 460px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}

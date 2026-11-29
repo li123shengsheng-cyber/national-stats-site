@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChinaStat Atlas — China National Statistics</title>
+<meta name="description" content="China's key national statistics in one place: population, GDP, prices, employment, trade and provinces — every figure sourced from the National Bureau of Statistics of China.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">ChinaStat <span>Atlas</span></div>
+    <div class="tagline">China’s national statistics, clearly — population, economy, prices, jobs, trade &amp; regions</div>
+    <div class="meta">Latest full year: 2024</div>
+    <button id="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
+  </div>
+  <nav id="main-nav" aria-label="Sections"><div class="nav-inner"></div></nav>
+</header>
+
+<main id="page" aria-live="polite"></main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <strong>ChinaStat Atlas</strong> is an independent reference site. All figures are published
+    statistics of the <strong>National Bureau of Statistics of China (NBS)</strong> — annual statistical
+    communiqués and the China Statistical Yearbook — and each section names its year and source.
+    The site runs entirely from its own files: no account, no tracking, no network requests.
+    Figures are rounded for readability; see the NBS releases for exact values.
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
